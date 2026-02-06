@@ -65,9 +65,11 @@ class RadioPlayerService() : Service() {
     }
 
     init {
-        var radio = Radio("Kiss 98", "kiss98", "play")
-        radio.addUrl("https://api.play.cz/json/getStream/kiss/mp3/128", "128")
-        radio.addUrl("https://api.play.cz/json/getStream/kiss/mp3/64", "64")
+        var radio: Radio? = null
+
+        radio = Radio("Signal", "signal", "play")
+        radio.addUrl("https://api.play.cz/json/getStream/signal/mp3/128", "128")
+        radio.addUrl("https://api.play.cz/json/getStream/signal/mp3/64", "64")
         radios.add(radio)
 
         radio = Radio("Beat", "beat", "play")
@@ -80,11 +82,6 @@ class RadioPlayerService() : Service() {
         radio.addUrl("https://api.play.cz/json/getStream/hey-radio/mp3/64", "64")
         radios.add(radio)
 
-        radio = Radio("Expres FM", "expresfm", "play")
-        radio.addUrl("https://api.play.cz/json/getStream/expres/mp3/128", "128")
-        radio.addUrl("https://api.play.cz/json/getStream/expres/mp3/64", "64")
-        radios.add(radio)
-
         radio = Radio("Rock Zone", "rockzone", "play")
         radio.addUrl("https://api.play.cz/json/getStream/rockzone/mp3/128", "128")
         radio.addUrl("https://api.play.cz/json/getStream/rockzone/mp3/64", "64")
@@ -93,6 +90,16 @@ class RadioPlayerService() : Service() {
         radio = Radio("Rádio Čas Rock", "casrock", "play")
         radio.addUrl("https://api.play.cz/json/getStream/casrock/mp3/128", "128")
         radio.addUrl("https://api.play.cz/json/getStream/casrock/mp3/64", "64")
+        radios.add(radio)
+
+        radio = Radio("Kiss 98", "kiss98", "play")
+        radio.addUrl("https://api.play.cz/json/getStream/kiss/mp3/128", "128")
+        radio.addUrl("https://api.play.cz/json/getStream/kiss/mp3/64", "64")
+        radios.add(radio)
+
+        radio = Radio("Expres FM", "expresfm", "play")
+        radio.addUrl("https://api.play.cz/json/getStream/expres/mp3/128", "128")
+        radio.addUrl("https://api.play.cz/json/getStream/expres/mp3/64", "64")
         radios.add(radio)
 
         radio = Radio("RFI", "rfi", "infomaniak")

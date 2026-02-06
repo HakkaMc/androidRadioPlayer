@@ -117,12 +117,24 @@ class MediaSessionService() : Service() {
         if (mediaSession != null) {
             mediaSessionCallback = object : MediaSessionCompat.Callback() {
                 override fun onCommand(
-                    command: String,
-                    args: Bundle,
-                    cb: ResultReceiver
+                    command: String?,
+                    args: Bundle?,
+                    cb: ResultReceiver?
                 ) {
                     Log.v(LOG_TAG, "MediaSession.Callback - onCommand")
-                    super.onCommand(command, args, cb)
+
+                    if(command === null){
+                        Log.e(LOG_TAG, "MediaSession.Callback - onCommand: Parameter 'command' is null!")
+                    }
+                    else if(args === null){
+                        Log.e(LOG_TAG, "MediaSession.Callback - onCommand: Parameter 'args' is null!")
+                    }
+                    else if(cb === null) {
+                        Log.e(LOG_TAG, "MediaSession.Callback - onCommand: Parameter 'cb' is null!")
+                    }
+                    else {
+                        super.onCommand(command, args, cb)
+                    }
                 }
 
                 override fun onCustomAction(action: String, extras: Bundle) {
